@@ -1,0 +1,52 @@
+class BankAccount:
+    def __init__(self, holder, initial_balance=0):
+        self.__holder = holder
+        self.__balance = initial_balance
+        self.__historico = []
+        self.__historico.append(f"Conta criada para {holder} com saldo inicial de R$ {initial_balance:.2f}")
+
+    @property
+    def holder(self):
+        return self.__holder
+
+    @property
+    def balance(self):
+        return self.__balance
+
+def deposit(self, amount):
+        if amount <= 0:
+            return "O valor do depósito deve ser maior que zero."
+        self.__balance += amount
+        self.__historico.append(f"Depósito de R$ {amount:.2f} | Saldo atual: R$ {self.__balance:.2f}")
+        return f"Depósito de R$ {amount:.2f} realizado com sucesso."
+
+    def withdraw(self, amount):
+        if amount <= 0:
+            return "O valor do saque deve ser maior que zero."
+        if amount > self.__balance:
+            return "Saldo insuficiente para o saque."
+        self.__balance -= amount
+        self.__historico.append(f"Saque de R$ {amount:.2f} | Saldo atual: R$ {self.__balance:.2f}")
+        return f"Saque de R$ {amount:.2f} realizado com sucesso
+
+def transfer(self, amount, destination_account):
+        if amount <= 0:
+            return "O valor da transferência deve ser maior que zero."
+        if amount > self.__balance:
+            return "Saldo insuficiente para a transferência."
+        if not isinstance(destination_account, BankAccount):
+            return "Conta de destino inválida."
+
+        self.__balance -= amount
+        destination_account.__balance += amount
+
+        self.__historico.append(
+            f"Transferência de R$ {amount:.2f} para {destination_account.holder} | Saldo atual: R$ {self.__balance:.2f}"
+        )
+        destination_account.__historico.append(
+            f"Recebimento de R$ {amount:.2f} de {self.holder} | Saldo atual: R$ {destination_account.balance:.2f}"
+        )
+        return f"Transferência de R$ {amount:.2f} para {destination_account.holder} realizada com sucesso."
+
+    def view_statement(self):
+return "\n".join(self.__historico)
